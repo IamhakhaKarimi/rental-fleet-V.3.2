@@ -1,0 +1,25 @@
+# Pinned to the exact versions this build was tested against, so the app behaves
+# the same on your machine as in testing. (Avoids breakage from newer releases.)
+streamlit==1.58.0
+SQLAlchemy==2.0.51
+# sqlalchemy-libsql: SQLAlchemy dialect ("sqlite+libsql://") for a hosted Turso/
+# libSQL database. Used ONLY when TURSO_DATABASE_URL is set (production on Streamlit
+# Cloud, whose filesystem is ephemeral and wipes a local SQLite file on every
+# restart). With no Turso config the app uses the local SQLite file unchanged, so
+# this dependency is dormant for local dev. Pulls in libsql-experimental, which ships
+# prebuilt Linux/macOS wheels (Streamlit Cloud installs cleanly); it has no Windows
+# wheel, so Windows dev machines stay on the local-SQLite path.
+sqlalchemy-libsql==0.2.0
+pandas==3.0.2
+bcrypt==5.0.0
+extra-streamlit-components==0.1.81
+# fpdf2: pure-Python PDF generator (no native deps) — renders the downloadable
+# rental + software-license invoices in ui/pdf.py.
+fpdf2==2.8.7
+# segno: pure-Python QR-code generator (no native deps, native PNG output) — builds
+# the invoice "Quick links" QR buttons (pay-by-bank / WhatsApp / contact / map /
+# summary) in ui/invoice_links.py, embedded in both the HTML and PDF invoices.
+segno==1.6.6
+# NOTE: streamlit-option-menu was removed — on Streamlit 1.58 its component
+# iframe collapses to 0px height, hiding the whole nav. The top navigation is now
+# built from native st.button widgets in ui/nav.py (no third-party component).
